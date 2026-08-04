@@ -88,7 +88,26 @@ else:
         hide_index=True
     )
 
-# 🔄 Quick Dashboard Refresh Control
+#  System Monitor & Quick Dashboard Refresh Control Panel
+st.sidebar.markdown("System Status Control..")
+# checks the api gateway connection over here
+
+import requests
+API_HEALTH_URL = "http://localhost:8000/" 
+
+try:
+    # Ping your FastAPI health endpoint with a quick 1-second network timeout window
+    response = requests.get(API_HEALTH_URL,timeout = 1.0)
+    if response.status_code == 200 and response.json().get("status") == "Online":
+        st.sidebar.success("● API Gateway: ONLINE 🟢")
+    else:
+        st.sidebar.warning("● API Gateway: DEGRADED 🟡")
+except Exception:
+    st.sidebar.error("● API Gateway: OFFLINE 🔴")
+
+st.sidebar.markdown("---")
+
+#  Quick Dashboard Refresh Control
 st.sidebar.markdown("## ⚙️ Control Panel")
 if st.sidebar.button("🔄 Sync Database Records", use_container_width=True):
     st.rerun()
