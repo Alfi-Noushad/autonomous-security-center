@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # ⚡ Service 1: The FastAPI Security Gateway Engine
+  api_gateway:
+    build: .
+    container_name: asoc_api_gateway
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    command: python main.py
+    environment:
+      - ENVIRONMENT=production
+
+  # ⚙️ Service 2: The Background Vector Search & Analytics Worker
+  bg_worker:
+    build: .
+    container_name: asoc_bg_worker
+    volumes:
+      - .:/app
+    command: python worker.py
+    depends_on:
+      - api_gateway
+
+  # 📊 Service 3: The Streamlit Intelligence Analytics Dashboard View
+  frontend_dashboard:
+    build: .
+    container_name: asoc_frontend_dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    command: streamlit run frontend/app.py --server.port=8501 --server.address=0.0.0.0
+    depends_on:
+      - api_gateway
