@@ -11,5 +11,6 @@ Autonomous-Security-Center/
 │   └── log_stream.py       # Handles fakeredis pushing and popping logic
 │
 ├── main.py                 # The central FastAPI application and routes
-├── worker.py       # 
+├── worker.py               # Performs func asynchronously
+├── ingest.py               # Handles the rag and add them to the db
 └── requirements.txt        # Your list of python dependencies
